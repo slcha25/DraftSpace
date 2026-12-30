@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react'
 import { EditorContent, useEditor } from '@tiptap/react'
 import StarterKit from '@tiptap/starter-kit'
 import ItalicExtension from '@tiptap/extension-italic'
+import { TextStyle } from '@tiptap/extension-text-style'
+import { Color } from '@tiptap/extension-color'
 import { Bold, Italic as ItalicIcon, List, ListOrdered, LoaderCircle, Redo2, Save, Underline, Undo2 } from 'lucide-react'
 import { saveDocument } from '../lib/documents'
 import ShareDialog from './ShareDialog'
@@ -19,9 +21,44 @@ export default function DocumentEditor({ document, user, onSaved, onDirtyChange,
       ItalicExtension.configure({
         HTMLAttributes: { class: 'draftspace-italic' },
       }),
+      TextStyle,
+      Color,
     ],
     content: document.content,
     immediatelyRender: false,
+    editorProps: {
+      handleKeyDown: (view, event) => {
+        if (event.key !== 'Tab') return false
+
+        const { state } = view
+        const { $from } = state.selection
+        const insideList = Array.from({ length: $from.depth }, (_, index) => (
+          $from.node($from.depth - index).type.name
+        )).some((name) => name === 'bulletList' || name === 'orderedList' || name === 'listItem')
+
+        if (insideList) return false
+
+        event.preventDefault()
+        const indent = '    '
+        const at = state.selection.from
+        const blockStart = at - $from.parentOffset
+
+        if (event.shiftKey) {
+          const textBefore = state.doc.textBetween(blockStart, at, '\n', '\n')
+          const leadingSpaces = textBefore.match(/^ */)?.[0].length ?? 0
+          const removeCount = Math.min(4, leadingSpaces)
+          if (removeCount) {
+            view.dispatch(state.tr.delete(blockStart, blockStart + removeCount))
+            markDirty()
+          }
+          return true
+        }
+
+        view.dispatch(state.tr.insertText(indent, state.selection.from, state.selection.to))
+        markDirty()
+        return true
+      },
+    },
   })
 
   useEffect(() => {
@@ -87,6 +124,11 @@ export default function DocumentEditor({ document, user, onSaved, onDirtyChange,
     )
   }
 
+  function applyTextColor(color) {
+    editor.commands.setColor(color)
+    markDirty()
+  }
+
   if (!editor) return <div className="editor-loading">Loading editor...</div>
 
   return (
@@ -124,6 +166,15 @@ export default function DocumentEditor({ document, user, onSaved, onDirtyChange,
         {toolbarButton('Bold', <Bold size={17} />, () => editor.chain().focus().toggleBold().run(), editor.isActive('bold'))}
         {toolbarButton('Italic', <ItalicIcon size={17} />, () => editor.chain().focus().toggleItalic().run(), editor.isActive('italic'))}
         {toolbarButton('Underline', <Underline size={17} />, () => editor.chain().focus().toggleUnderline().run(), editor.isActive('underline'))}
+        <label className="text-color-control" title="Text color">
+          <span className="visually-hidden">Text color</span>
+          <input
+            type="color"
+            aria-label="Text color"
+            value={editor.getAttributes('textStyle').color || '#26332f'}
+            onChange={(event) => applyTextColor(event.target.value)}
+          />
+        </label>
         <span className="toolbar-divider" />
         {toolbarButton('Heading', 'H', () => editor.chain().focus().toggleHeading({ level: 2 }).run(), editor.isActive('heading'))}
         {toolbarButton('Paragraph', 'P', () => editor.chain().focus().setParagraph().run(), editor.isActive('paragraph'))}

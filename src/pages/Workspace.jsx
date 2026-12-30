@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { FilePlus2, FileText, LoaderCircle } from 'lucide-react'
 import DocumentSidebar from '../components/DocumentSidebar'
 import DocumentEditor from '../components/DocumentEditor'
-import { createDocument, createDocumentFromContent, loadAccessibleDocuments } from '../lib/documents'
+import { createDocument, createDocumentFromContent, deleteDocument, loadAccessibleDocuments } from '../lib/documents'
 import { readTextFile, textFileToTiptapJson, titleFromTextFilename } from '../lib/importText'
 import { supabase } from '../lib/supabase'
 
@@ -112,6 +112,28 @@ export default function Workspace({ user }) {
     } finally {
       setImporting(false)
     }
+
+  }
+
+  async function handleDelete(documentToDelete) {
+    if (saving) return
+    if (dirty && documentToDelete.id === activeDocument?.id) {
+      if (!window.confirm('Discard unsaved changes and delete this document?')) return
+    } else if (!window.confirm(`Delete "${documentToDelete.title || 'Untitled document'}"? This cannot be undone.`)) {
+      return
+    }
+
+    setError('')
+    try {
+      await deleteDocument(documentToDelete.id)
+      setDocuments((current) => current.filter((document) => document.id !== documentToDelete.id))
+      if (activeDocument?.id === documentToDelete.id) {
+        setActiveDocument(null)
+        setDirty(false)
+      }
+    } catch (deleteError) {
+      setError(deleteError.message || 'Unable to delete this document.')
+    }
   }
 
   return (
@@ -127,6 +149,7 @@ export default function Workspace({ user }) {
         importing={importing}
         onImport={chooseImportFile}
         onImportInput={handleImport}
+        onDelete={handleDelete}
       />
 
       {importError && (

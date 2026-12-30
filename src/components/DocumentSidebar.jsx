@@ -1,4 +1,4 @@
-import { FilePlus2, FileText, FolderOpen, Upload, Users } from 'lucide-react'
+import { FilePlus2, FileText, FolderOpen, Trash2, Upload, Users } from 'lucide-react'
 
 export default function DocumentSidebar({
   user,
@@ -11,6 +11,7 @@ export default function DocumentSidebar({
   importing,
   onImport,
   onImportInput,
+  onDelete,
 }) {
   const mine = documents.filter((document) => document.owner_id === user.id)
   const shared = documents.filter((document) => document.owner_id !== user.id)
@@ -18,15 +19,30 @@ export default function DocumentSidebar({
   function renderDocument(document) {
     const isActive = document.id === activeDocumentId
     return (
-      <button
-        className={`document-item ${isActive ? 'active' : ''}`}
-        key={document.id}
-        type="button"
-        onClick={() => onOpen(document)}
-      >
-        <FileText size={16} aria-hidden="true" />
-        <span>{document.title || 'Untitled document'}</span>
-      </button>
+      <div className={`document-row ${isActive ? 'active' : ''}`} key={document.id}>
+        <button
+          className="document-item"
+          type="button"
+          onClick={() => onOpen(document)}
+        >
+          <FileText size={16} aria-hidden="true" />
+          <span>{document.title || 'Untitled document'}</span>
+        </button>
+        {document.owner_id === user.id && (
+          <button
+            type="button"
+            className="delete-document-button"
+            aria-label={`Delete ${document.title || 'Untitled document'}`}
+            title="Delete document"
+            onClick={(event) => {
+              event.stopPropagation()
+              onDelete(document)
+            }}
+          >
+            <Trash2 size={14} />
+          </button>
+        )}
+      </div>
     )
   }
 

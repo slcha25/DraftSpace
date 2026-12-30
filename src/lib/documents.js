@@ -57,6 +57,18 @@ export async function saveDocument(documentId, title, content) {
   return data
 }
 
+export async function deleteDocument(documentId) {
+  const { data, error } = await supabase
+    .from('documents')
+    .delete()
+    .eq('id', documentId)
+    .select('id')
+    .single()
+
+  if (error) throw error
+  return data
+}
+
 export async function loadDocumentShares(documentId) {
   const { data, error } = await supabase
     .from('document_shares')

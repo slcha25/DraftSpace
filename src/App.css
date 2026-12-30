@@ -66,7 +66,13 @@
 .nav-heading { display: flex; align-items: center; gap: 7px; padding: 0 9px 8px; color: #71807c; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .09em; }
 .document-item { width: 100%; display: flex; align-items: center; gap: 9px; border: 0; border-radius: 8px; padding: 10px 9px; color: #40504c; background: transparent; text-align: left; }
 .document-item span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.document-item:hover, .document-item.active { color: var(--teal-dark); background: #edf7f4; }
+.document-row { display: flex; align-items: center; border-radius: 8px; }
+.document-row:hover, .document-row.active { color: var(--teal-dark); background: #edf7f4; }
+.document-row .document-item { border-radius: 8px 0 0 8px; }
+.document-row .document-item:hover { color: var(--teal-dark); background: transparent; }
+.delete-document-button { flex: 0 0 auto; width: 30px; height: 30px; display: grid; place-items: center; border: 0; border-radius: 6px; color: #a66a64; background: transparent; opacity: 0; }
+.document-row:hover .delete-document-button, .delete-document-button:focus-visible { opacity: 1; }
+.delete-document-button:hover { color: var(--danger); background: #fff1ef; }
 .nav-empty { margin: 3px 9px; color: #93a09c; font-size: 12px; }
 .sidebar-footer { display: grid; grid-template-columns: 34px 1fr; gap: 9px; margin-top: auto; padding: 18px 8px 0; border-top: 1px solid var(--line); }
 .user-avatar { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; color: white; background: #34564e; font-size: 13px; font-weight: 700; }
@@ -109,6 +115,11 @@
 .toolbar { display: flex; align-items: center; gap: 5px; padding: 10px 34px; border-bottom: 1px solid var(--line); background: #fff; }
 .toolbar-button { width: 34px; height: 34px; display: grid; place-items: center; border: 0; border-radius: 6px; color: #53625e; background: transparent; font-weight: 700; }
 .toolbar-button:hover, .toolbar-button.active { color: var(--teal-dark); background: #eaf5f2; }
+.text-color-control { width: 34px; height: 34px; display: grid; place-items: center; cursor: pointer; }
+.text-color-control input { width: 22px; height: 22px; padding: 0; border: 1px solid #bcc8c4; border-radius: 50%; overflow: hidden; cursor: pointer; background: transparent; }
+.text-color-control input::-webkit-color-swatch-wrapper { padding: 0; }
+.text-color-control input::-webkit-color-swatch { border: 0; border-radius: 50%; }
+.text-color-control input::-moz-color-swatch { border: 0; border-radius: 50%; }
 .toolbar-divider { width: 1px; height: 22px; margin: 0 5px; background: var(--line); }
 .editor-paper { width: min(100% - 48px, 820px); min-height: 560px; margin: 28px auto; padding: 54px 64px; border: 1px solid #e5eae8; background: white; box-shadow: 0 12px 38px rgba(31,52,47,.05); }
 .editor-paper .tiptap { min-height: 440px; outline: none; color: #26332f; font-size: 16px; line-height: 1.75; }
