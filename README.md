@@ -16,7 +16,11 @@ custom authentication server.
 
 ## Product Preview
 
-![DraftSpace sign-in screen](docs/assets/draftspace-login.png)
+<p align="center">
+  <img src="docs/assets/draftspace-login.png"
+       alt="DraftSpace sign-in screen"
+       width="500">
+</p>
 
 ## Live Demo
 
