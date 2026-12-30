@@ -1,5 +1,19 @@
 # React + Vite
 
+## Automated access test
+
+Copy `.env.test.example` to `.env.test`, fill in the disposable test database and
+two confirmed demo-user credentials, then run:
+
+```powershell
+npm test
+```
+
+The test uses two independent Supabase clients with session persistence disabled.
+It creates a uniquely named document, verifies RLS for Alice and Bob, revokes
+Bob's access, and deletes only its test document and share records. Never put
+real passwords or service-role keys in `.env.test.example` or committed files.
+
 This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 
 Currently, two official plugins are available:
