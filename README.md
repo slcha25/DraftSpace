@@ -18,6 +18,13 @@ custom authentication server.
 
 ![DraftSpace sign-in screen](docs/assets/draftspace-login.png)
 
+## Live Demo
+
+https://draft-space-alpha.vercel.app/
+
+Demo passwords are supplied through access-controlled submission materials,
+not in this repository.
+
 ## Walkthrough Video
 
 [![Watch the DraftSpace walkthrough](https://img.youtube.com/vi/Z0fsEsbWK6A/maxresdefault.jpg)](https://youtu.be/Z0fsEsbWK6A)
@@ -72,13 +79,6 @@ checks only improve the interface.
 - Shared-document editing and save
 - Loading, empty, error, and confirmation states
 - Responsive desktop-first UI with Lucide icons
-
-## Live Demo
-
-https://draft-space-alpha.vercel.app/
-
-Demo passwords are supplied through access-controlled submission materials,
-not in this repository.
 
 ## Demo Accounts
 
