@@ -3,7 +3,7 @@
 ## AI Tools Used
 
 The implementation was developed with AI-assisted planning and code changes in
-the Copilot SDK/VS Code environment. The user remained responsible for product
+the Claude SDK/VS Code environment. The user remained responsible for product
 scope, Supabase setup, seeded accounts, database configuration, browser testing,
 deployment, and final acceptance.
 
