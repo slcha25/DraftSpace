@@ -12,6 +12,30 @@ The application uses React and Vite for the frontend, Tiptap 3 for structured
 rich-text editing, and Supabase for authentication, Data API access, and
 PostgreSQL persistence.
 
+```mermaid
+flowchart LR
+    User["User"]
+    Frontend["React + Vite<br/>Workspace and Tiptap Editor"]
+    Auth["Supabase Auth"]
+    API["Authenticated Supabase Data API"]
+    Security["PostgreSQL RLS + Grants"]
+    Documents["documents<br/>Title and JSONB content"]
+    Shares["document_shares<br/>Owner/editor access"]
+    TXT["UTF-8 TXT Import"]
+
+    User --> Frontend
+    Frontend --> Auth
+    Auth --> API
+    Frontend --> TXT
+    TXT --> Frontend
+    Frontend --> API
+    API --> Security
+    Security --> Documents
+    Security --> Shares
+    Documents --> Frontend
+    Shares --> Frontend
+```
+
 The main browser-side flow is:
 
 ```text
